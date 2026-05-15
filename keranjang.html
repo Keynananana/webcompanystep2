@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                Berkah Wangi Store<span>Parfume</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="developer.html">Developer</a></li>
+
+                <li>
+                    <div class="cart-wrapper">
+
+                        <a href="keranjang.html"
+                        class="cart-icon"
+                        onclick="hapusNotifKeranjang()">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                            <span id="cartCount"
+                            class="cart-count">
+                            </span>
+
+                        </a>
+
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content" style="padding:40px;">
+        <h1>Keranjang Belanja</h1>
+
+        <div id="listKeranjang"></div>
+
+        <h2 id="totalHarga">
+            Total: Rp 0
+        </h2>
+
+        <div id="checkoutSection">
+
+            <button
+            class="btn checkout-btn"
+            onclick="tampilFormCheckout()">
+
+                Checkout
+
+            </button>
+
+        </div>
+
+        <div id="formCheckout" class="checkout-container">
+
+            <div class="checkout-card">
+
+                <h2>
+                    Checkout Pesanan
+                </h2>
+
+                <p class="checkout-subtitle">
+                    Lengkapi informasi di bawah
+                    untuk melanjutkan pembelian
+                </p>
+
+                <div class="input-group">
+
+                    <label>
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                    type="text"
+                    id="namaPelanggan"
+                    placeholder="Masukkan nama lengkap">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Nomor HP / Email
+                    </label>
+
+                    <input
+                    type="text"
+                    id="kontakPelanggan"
+                    placeholder="08xxxxxxxx / email@gmail.com">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Alamat Lengkap
+                    </label>
+
+                    <textarea
+                    id="alamatPelanggan"
+                    placeholder="Masukkan alamat lengkap">
+                    </textarea>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Catatan Pesanan
+                    </label>
+
+                    <textarea
+                    id="catatanPelanggan"
+                    placeholder="Contoh: rumah pagar hitam, jangan diketuk keras">
+                    </textarea>
+
+                </div>
+
+                <button
+                class="btn-beli"
+                onclick="kirimCheckout()">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Beli Sekarang
+
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function tampilKeranjang() {
+
+    const list =
+    document.getElementById(
+        "listKeranjang"
+    );
+
+    const totalHarga =
+    document.getElementById(
+        "totalHarga"
+    );
+
+    let keranjang =
+    JSON.parse(
+        localStorage.getItem(
+            "keranjang"
+        )
+    ) || [];
+
+    console.log(
+        "ISI KERANJANG:",
+        keranjang
+    );
+
+    list.innerHTML = "";
+
+    let total = 0;
+
+    // kalau kosong
+    if(keranjang.length === 0){
+
+        list.innerHTML = `
+        <h2 style="
+        text-align:center;
+        margin-top:50px;
+        color:gray;
+        ">
+        Keranjang masih kosong
+        </h2>
+        `;
+
+        totalHarga.innerText =
+        "Total: Rp 0";
+
+        document.getElementById(
+        "checkoutSection"
+        ).style.display =
+        "none";
+
+        document.getElementById(
+        "formCheckout"
+        ).style.display =
+        "none";
+
+        return;
+    }
+
+    document.getElementById(
+    "checkoutSection"
+    ).style.display =
+    "block";
+
+    keranjang.forEach(
+    (item, index) => {
+
+        if(!item.jumlah){
+            item.jumlah = 1;
+        }
+
+        const hargaAngka =
+        parseInt(
+            String(item.harga)
+            .replace(/\./g, "")
+            .replace(/,/g, "")
+        ) || 0;
+
+        const subtotal =
+        hargaAngka *
+        item.jumlah;
+
+        total += subtotal;
+
+        const card =
+        document.createElement(
+            "div"
+        );
+
+        card.className =
+        "keranjang-card";
+
+        card.innerHTML = `
+
+            <img
+            src="${item.gambar}"
+            class="keranjang-img"
+            alt="${item.nama}">
+
+            <div class="keranjang-info">
+
+                <h2>
+                    ${item.nama}
+                </h2>
+
+                <p>
+                    ${item.deskripsi}
+                </p>
+
+                <div class="pilihan-ml-keranjang">
+
+                    <div class="
+                    ml-card
+                    ${item.isi === '30ml'
+                    ? 'active' : ''}
+                    "
+                    onclick="
+                    ubahML(
+                    ${index},
+                    30
+                    )">
+
+                    30ml
+
+                    </div>
+
+                    <div class="
+                    ml-card
+                    ${item.isi === '50ml'
+                    ? 'active' : ''}
+                    "
+                    onclick="
+                    ubahML(
+                    ${index},
+                    50
+                    )">
+
+                    50ml
+
+                    </div>
+
+                    <div class="
+                    ml-card
+                    ${item.isi === '100ml'
+                    ? 'active' : ''}
+                    "
+                    onclick="
+                    ubahML(
+                    ${index},
+                    100
+                    )">
+
+                    100ml
+
+                    </div>
+
+                </div>
+
+                <h4>
+                    ${item.ukuran}
+                </h4>
+
+                <h3>
+                    Rp ${item.harga}
+                </h3>
+
+                <div class="jumlah-box">
+
+                    <button
+                    class="btn"
+                    onclick="kurangJumlah(${index})">
+
+                    -
+
+                    </button>
+
+                    <span>
+                        ${item.jumlah}
+                    </span>
+
+                    <button
+                    class="btn"
+                    onclick="tambahJumlah(${index})">
+
+                    +
+
+                    </button>
+
+                </div>
+
+                <h3>
+                    Subtotal:
+                    Rp
+                    ${subtotal.toLocaleString("id-ID")}
+                </h3>
+
+                <button
+                class="btn hapus-btn"
+                onclick="hapusProduk(${index})">
+
+                Hapus
+
+                </button>
+
+            </div>
+        `;
+
+        list.appendChild(
+            card
+        );
+    });
+
+    totalHarga.innerText =
+    "Total: Rp " +
+    total.toLocaleString(
+        "id-ID"
+    );
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(
+            keranjang
+        )
+    );
+}
+
+
+// tambah jumlah
+function tambahJumlah(index){
+
+    let keranjang =
+    JSON.parse(
+        localStorage.getItem(
+            "keranjang"
+        )
+    ) || [];
+
+    keranjang[index].jumlah++;
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(
+            keranjang
+        )
+    );
+
+    tampilKeranjang();
+}
+
+
+// kurang jumlah
+function kurangJumlah(index){
+
+    let keranjang =
+    JSON.parse(
+        localStorage.getItem(
+            "keranjang"
+        )
+    ) || [];
+
+    if(
+        keranjang[index]
+        .jumlah > 1
+    ){
+        keranjang[index]
+        .jumlah--;
+    }
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(
+            keranjang
+        )
+    );
+
+    tampilKeranjang();
+}
+
+
+// hapus produk
+function hapusProduk(index){
+
+    let keranjang =
+    JSON.parse(
+        localStorage.getItem(
+            "keranjang"
+        )
+    ) || [];
+
+    keranjang.splice(
+        index,
+        1
+    );
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(
+            keranjang
+        )
+    );
+
+    tampilKeranjang();
+}
+
+function ubahML(
+index,
+ml
+){
+
+    let keranjang =
+    JSON.parse(
+        localStorage.getItem(
+            "keranjang"
+        )
+    ) || [];
+
+    let item =
+    keranjang[index];
+
+    // harga dasar
+    let hargaDasar =
+    item.nama ===
+    "Dior Sauvage" ||
+    item.nama ===
+    "Taylor Swift"
+    ? 45000
+    : 40000;
+
+    // ubah isi
+    item.isi =
+    ml + "ml";
+
+    // ubah harga & ukuran
+    if(ml == 30){
+
+        item.harga =
+        hargaDasar
+        .toLocaleString(
+        "id-ID"
+        );
+
+        item.ukuran =
+        "Tinggi 10cm";
+    }
+
+    else if(
+    ml == 50
+    ){
+
+        item.harga =
+        (
+        hargaDasar
+        + 15000
+        )
+        .toLocaleString(
+        "id-ID"
+        );
+
+        item.ukuran =
+        "Tinggi 13cm";
+    }
+
+    else if(
+    ml == 100
+    ){
+
+        item.harga =
+        (
+        hargaDasar
+        + 35000
+        )
+        .toLocaleString(
+        "id-ID"
+        );
+
+        item.ukuran =
+        "Tinggi 18cm";
+    }
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(
+            keranjang
+        )
+    );
+
+    tampilKeranjang();
+}
+
+// notif hilang
+localStorage.setItem(
+    "notifDibaca",
+    "true"
+);
+
+function tampilFormCheckout(){
+
+    const form =
+    document.getElementById(
+        "formCheckout"
+    );
+
+    form.style.display =
+    "flex";
+
+    window.scrollTo({
+        top:
+        document.body.scrollHeight,
+        behavior:
+        "smooth"
+    });
+}
+
+function beliSekarang(){
+
+    const nama =
+    document.getElementById(
+        "namaPelanggan"
+    ).value;
+
+    const kontak =
+    document.getElementById(
+        "kontakPelanggan"
+    ).value;
+
+    const alamat =
+    document.getElementById(
+        "alamatPelanggan"
+    ).value;
+
+    if(
+    nama === "" ||
+    kontak === "" ||
+    alamat === ""
+    ){
+
+        alert(
+        "Isi data dulu woi"
+        );
+
+        return;
+    }
+
+    alert(
+    "Pesanan berhasil dibuat!"
+    );
+
+    localStorage.removeItem(
+        "keranjang"
+    );
+
+    location.reload();
+}
+
+// jalankan
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+    tampilKeranjang();
+
+});
+
+function kirimCheckout(){
+
+    let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
+
+    let total = 0;
+
+    keranjang.forEach(item => {
+
+        let harga = parseInt(
+            String(item.harga)
+            .replace(/\./g, "")
+            .replace(/,/g, "")
+        );
+
+        total += harga * (item.jumlah || 1);
+    });
+
+    const data = {
+        nama: document.getElementById("namaPelanggan").value,
+        kontak: document.getElementById("kontakPelanggan").value,
+        alamat: document.getElementById("alamatPelanggan").value,
+        catatan: document.getElementById("catatanPelanggan").value,
+        produk: keranjang,
+        total_harga: total
+    };
+
+    fetch("http://127.0.0.1:5000/checkout", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+
+        alert("Pesanan berhasil masuk database");
+
+        localStorage.removeItem("keranjang");
+
+        location.reload();
+    })
+    .catch(err => {
+        console.log(err);
+        alert("Gagal kirim ke server");
+    });
+}
+
+</script>
+
+</body>
+</html>

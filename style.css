@@ -1,0 +1,796 @@
+/* Reset dan Styling Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header dan Navigasi */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #6c5ce7;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #fd79a8;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    color: #6c5ce7;
+    background-color: #f5f5f5;
+}
+
+.nav-links a.active {
+    color: #6c5ce7;
+    background-color: #f0edff;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+/* Konten Utama */
+.main-content {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    padding-top: 40px;
+}
+
+.page {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 30px 5%;
+    overflow-y: auto;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+}
+
+#produk {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+/* Home Page */
+.home-content {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+}
+
+.home-text {
+    flex: 1;
+}
+
+.home-text h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.home-text p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.home-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-image img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+    display: inline-block;
+    background-color: #6c5ce7;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #5b4bd4;
+}
+
+/* Produk Page */
+.page h2 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.page > p {
+    color: #777;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-img {
+    height: 200px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-img img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #777;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: 700;
+    color: #6c5ce7;
+    font-size: 18px;
+}
+
+
+/* Testimoni Page */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.testimonial-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+}
+
+.author-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ddd;
+    margin-right: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.author-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.author-info h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.author-info p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Developer Page */
+.developers-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.developer-card {
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.developer-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.developer-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.developer-details h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.developer-details p {
+  color: #555;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 50px;
+}
+
+.social-links a {
+  width: 35px;
+  height: 35px;
+  background-color: #6c5ce7;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background-color: #5b4bd4;
+}
+
+.social-links img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+
+/* Footer */
+footer {
+  background-color: #333;
+  color: white;
+  padding: 20px 5%;
+  text-align: center;
+}
+
+.footer-logo span {
+  color: #fd79a8;
+}
+
+.cart-icon {
+    font-size: 22px;
+    color: #6c5ce7;
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+    color: #fd79a8;
+    transform: scale(1.1);
+}
+
+/* MODAL BACKGROUND */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+
+    background:
+    rgba(0,0,0,0.35);
+
+    backdrop-filter:
+    blur(3px);
+
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.pilih-isi {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    outline: none;
+}
+
+.pilih-isi:focus {
+    border-color: #6c5ce7;
+}
+
+/* DETAIL PRODUK DARI BAWAH */
+
+.modal-content {
+    background: white;
+
+    width: 100%;
+    max-width: 1000px;
+
+    border-radius:
+    25px 25px 0 0;
+
+    padding: 30px;
+
+    position: relative;
+
+    animation:
+    slideUp 0.35s ease;
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+}
+
+/* animasi tutup */
+
+.modal-content.tutup {
+    animation:
+    slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+
+    from {
+        transform:
+        translateY(0);
+    }
+
+    to {
+        transform:
+        translateY(100%);
+    }
+}
+
+/* garis kecil atas */
+
+.modal-content::before {
+
+    content: "";
+
+    width: 70px;
+    height: 6px;
+
+    background: #ccc;
+
+    border-radius: 20px;
+
+    position: absolute;
+
+    top: 12px;
+    left: 50%;
+
+    transform:
+    translateX(-50%);
+}
+
+@keyframes slideUp {
+
+    from {
+        transform:
+        translateY(100%);
+    }
+
+    to {
+        transform:
+        translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.modal-image img {
+    width: 220px;
+    border-radius: 15px;
+}
+
+.modal-info {
+    flex: 1;
+}
+
+.modal-info h2 {
+    margin-bottom: 10px;
+}
+
+.modal-info p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.kembali-btn {
+    background: gray;
+}
+
+.kembali-btn:hover {
+    background: #555;
+}
+
+/* PILIHAN ML SHOPEE STYLE */
+
+.pilihan-ml {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.ml-card {
+    border: 2px solid #ddd;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    background: white;
+}
+
+.ml-card:hover {
+    border-color: #6c5ce7;
+    transform: translateY(-2px);
+}
+
+.ml-card.active {
+    background: #6c5ce7;
+    color: white;
+    border-color: #6c5ce7;
+}
+
+/* ICON KERANJANG */
+
+.cart-wrapper {
+    position: relative;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 22px;
+    color: #6c5ce7;
+}
+
+.cart-count {
+
+    position: absolute;
+
+    top: -10px;
+    right: -12px;
+
+    background: red;
+    color: white;
+
+    min-width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    padding: 2px 5px;
+
+    display: none;
+}
+
+/* KERANJANG */
+
+.keranjang-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,0.08);
+}
+
+.keranjang-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 15px;
+}
+
+.keranjang-info {
+    flex: 1;
+}
+
+.jumlah-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.hapus-btn {
+    background: red;
+}
+
+.pilihan-ml-keranjang{
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.ml-card{
+    border: 2px solid #ccc;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.ml-card:hover{
+    transform: scale(1.05);
+}
+
+.ml-card.active{
+    background: #6c63ff;
+    color: white;
+    border-color: #6c63ff;
+}
+
+/* CHECKOUT MODERN */
+
+.checkout-container{
+    display: none;
+    justify-content: center;
+    margin-top: 40px;
+    animation: fadeUp 0.4s ease;
+}
+
+.checkout-card{
+    width: 100%;
+    max-width: 700px;
+    background: #fff;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+.checkout-card h2{
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.checkout-subtitle{
+    text-align: center;
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.input-group{
+    margin-bottom: 22px;
+}
+
+.input-group label{
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.input-group input,
+.input-group textarea{
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #f4f4f4;
+    border-radius: 18px;
+    padding: 18px 20px;
+    font-size: 16px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 80, 120, 0.2);
+}
+
+.input-group textarea{
+    min-height: 130px;
+    resize: none;
+}
+
+.btn-beli{
+    width: 100%;
+    border: none;
+    background: black;
+    color: white;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-beli:hover{
+    transform: translateY(-2px);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

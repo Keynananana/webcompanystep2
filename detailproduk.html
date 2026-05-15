@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Produk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="main-content" style="padding:40px;">
+
+        <div class="product-card" style="max-width:700px;margin:auto;">
+
+            <div class="product-img">
+                <img id="gambar">
+            </div>
+
+            <div class="product-info">
+                <h2 id="nama"></h2>
+                <p id="deskripsi"></p>
+
+                <h3>Isi Botol:
+                    <span id="isi"></span>
+                </h3>
+
+                <h3>Ukuran Botol:
+                    <span id="ukuran"></span>
+                </h3>
+
+                <h3>Harga:
+                    Rp <span id="harga"></span>
+                </h3>
+
+                <button
+                    class="btn"
+                    onclick="tambahKeKeranjang()"
+                >
+                    Tambah ke Keranjang
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const produk = JSON.parse(
+    localStorage.getItem("produkDipilih")
+);
+
+document.getElementById("nama")
+.innerText = produk.nama;
+
+document.getElementById("deskripsi")
+.innerText = produk.deskripsi;
+
+document.getElementById("harga")
+.innerText = produk.harga;
+
+document.getElementById("isi")
+.innerText = produk.isi;
+
+document.getElementById("ukuran")
+.innerText = produk.ukuran;
+
+document.getElementById("gambar")
+.src = produk.gambar;
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

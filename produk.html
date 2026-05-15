@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Berkah Wangi Store - Produk
+    </title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html"
+            class="logo">
+                Berkah Wangi Store
+                <span>Parfume</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html"
+                    class="nav-link">
+                    Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="produk.html"
+                    class="nav-link active">
+                    Produk
+                    </a>
+                </li>
+
+                <li>
+                    <a href="testimoni.html"
+                    class="nav-link">
+                    Testimoni
+                    </a>
+                </li>
+
+                <li>
+                    <a href="developer.html"
+                    class="nav-link">
+                    Developer
+                    </a>
+                </li>
+
+                <li>
+
+                    <div class="cart-wrapper">
+
+                        <a href="keranjang.html"
+                        class="cart-icon"
+                        onclick="hapusNotifKeranjang()">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                            <span id="cartCount"
+                            class="cart-count">
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Konten Produk -->
+    <div class="main-content">
+
+        <div id="produk">
+
+            <h2>Koleksi Parfum Kami</h2>
+
+            <p>
+                Temukan aroma yang sempurna
+                untuk setiap kesempatan
+                dan kepribadian
+            </p>
+
+            <div class="products-grid">
+
+                <!-- Produk 1 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/p.png"
+                        alt="Roman Wish">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Roman Wish</h3>
+
+                        <p>
+                            Balutan musk,
+                            amber, dan vanilla lembut
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 40.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Roman Wish',
+                            'Balutan musk, amber, dan vanilla lembut',
+                            '40.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/p.png'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/kissme.png"
+                        alt="Kiss Me">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Kiss Me</h3>
+
+                        <p>
+                            Sentuhan segar
+                            buah berry manis
+                            dan citrus lembut
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 40.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Kiss Me',
+                            'Sentuhan segar buah berry manis dan citrus lembut',
+                            '40.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/kissme.png'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/Paris Hilton.png"
+                        alt="Paris Hilton">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Paris Hilton</h3>
+
+                        <p>
+                            Perpaduan melati,
+                            freesia, dan lily
+                            yang lembut
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 40.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Paris Hilton',
+                            'Perpaduan melati, freesia, dan lily yang lembut',
+                            '40.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/Paris Hilton.png'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Produk 4 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/blackdiamond.jpg"
+                        alt="Black Diamond">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Black Diamond</h3>
+
+                        <p>
+                            Perpaduan amber,
+                            musk, dan kayu
+                            cendana yang dalam
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 40.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Black Diamond',
+                            'Perpaduan amber, musk, dan kayu cendana yang dalam',
+                            '40.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/blackdiamond.jpg'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Produk 5 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/diorsauvage.png"
+                        alt="Dior Sauvage">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Dior Sauvage</h3>
+
+                        <p>
+                            Segar dari bergamot
+                            dan sentuhan pedas
+                            lada Sichuan
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 45.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Dior Sauvage',
+                            'Segar dari bergamot dan sentuhan pedas lada Sichuan',
+                            '45.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/diorsauvage.png'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Produk 6 -->
+                <div class="product-card">
+
+                    <div class="product-img">
+                        <img src="image/taylorswift.jpg"
+                        alt="Taylor Swift">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Taylor Swift</h3>
+
+                        <p>
+                            Keharuman bunga peony,
+                            hibiscus, dan
+                            vanilla orchid
+                        </p>
+
+                        <div class="product-price">
+
+                            <span class="price">
+                                Rp 45.000
+                            </span>
+
+                            <button class="btn"
+                            onclick="lihatProduk(
+                            'Taylor Swift',
+                            'Keharuman bunga peony, hibiscus, dan vanilla orchid',
+                            '45.000',
+                            '30ml',
+                            'Tinggi 10cm',
+                            'image/taylorswift.jpg'
+                            )">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Modal Detail Produk -->
+<div id="detailModal"
+class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn"
+        onclick="tutupDetail()">
+            &times;
+        </span>
+
+        <div class="modal-body">
+
+            <div class="modal-image">
+                <img id="detailGambar">
+            </div>
+
+            <div class="modal-info">
+
+                <h2 id="detailNama"></h2>
+
+                <p id="detailDeskripsi"></p>
+
+                <h4>
+                    Pilih Isi Parfum
+                </h4>
+
+                <div class="pilihan-ml">
+
+                    <div class="ml-card active"
+                    onclick="pilihML(this, 30)">
+                        30ml
+                    </div>
+
+                    <div class="ml-card"
+                    onclick="pilihML(this, 50)">
+                        50ml
+                    </div>
+
+                    <div class="ml-card"
+                    onclick="pilihML(this, 100)">
+                        100ml
+                    </div>
+
+                </div>
+
+                <h4
+                style="margin-top:20px;">
+
+                    Ukuran Botol:
+                    <span id="detailUkuran"></span>
+
+                </h4>
+
+                <h3>
+                    Harga:
+                    Rp
+                    <span id="detailHarga"></span>
+                </h3>
+
+                <div class="modal-buttons">
+
+                    <button class="btn"
+                    onclick="tambahKeKeranjang()">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Tambah Keranjang
+
+                    </button>
+
+                    <button
+                    class="btn kembali-btn"
+                    onclick="tutupDetail()">
+
+                        Kembali
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Footer -->
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            Berkah Wangi
+            <span>Parfum</span>
+        </div>
+
+        <div class="copyright">
+            &copy; 2023
+            Berkah Wangi Parfume.
+            All rights reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
